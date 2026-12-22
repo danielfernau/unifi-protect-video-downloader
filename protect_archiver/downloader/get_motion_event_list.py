@@ -65,12 +65,13 @@ def get_motion_event_list(
 
     # noinspection PyTypeHints
     event_count_by_camera = Counter(e.camera_id for e in motion_event_list)
+    camera_names_by_id = {camera.id: camera.name for camera in camera_list}
     logging.info(
         "Events found:\n{}".format(
             "\n".join(
                 f"{event_count_by_camera[x]} motion"
                 f" event{'s' if event_count_by_camera[x] > 1 else ''} found for camera"
-                f" '{next(c.name for c in camera_list if c.id == x)}' ({x}) between {start} and"
+                f" '{camera_names_by_id.get(x, 'unknown camera')}' ({x}) between {start} and"
                 f" {end}"
                 for x in event_count_by_camera
             )
